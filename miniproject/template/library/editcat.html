@@ -1,0 +1,45 @@
+{% extends 'common/admincom.html' %}
+{% block content %}
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    label{
+        margin-bottom: 6px;
+        
+    }
+    #login{
+        background-color: aqua;
+    }
+    #login:hover{
+        color: chartreuse;
+        background-color: crimson;
+    }
+    input{
+        background-color: aqua;
+        color: brown;
+    }
+</style>
+<body>
+    {% for c in b %}
+    <form action="{% url 'editcat' c.id %}" method="post">
+    {% csrf_token %}
+        <label for="">Category</label>
+        <input type="text" name="categoryname" value="{{c.categoryname}}"><br><br>
+        <input type="submit" value="update">
+    </form>
+    {% endfor %}
+</body>
+ {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</html>

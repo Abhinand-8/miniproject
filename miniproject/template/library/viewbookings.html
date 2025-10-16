@@ -1,0 +1,56 @@
+{% extends 'common/admincom.html' %}
+{% block content %}
+<style>
+    th{
+        background-color: brown;
+    }
+    table{
+        background-color: azure;
+        display: block;
+        max-width: auto;
+        margin: auto;
+    }
+    
+</style>
+<body>
+    <table border="5">
+        <tr>
+            <th>Booking date</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Cover PIC</th>
+            <th>Status</th>
+            <th>Book ID</th>
+            <th>return date</th>
+            <th>Number</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Username</th>
+            
+
+        </tr>
+        {% for i in b %}
+        <tr >
+            <td>{{i.booking_date}}</td>
+            <td>{{i.book_id.name}}</td>
+            <td>{{i.book_id.author}}</td>
+            <td><img src="{{i.book_id.cover_pic.url}}" alt=""></td>
+            <td>{{i.status}}</td>
+            <td>{{i.book_id_id}}</td>
+            <td>{{i.return_date}}</td>
+            <td>{{i.book_id.num_of_cpy}}</td>          
+            <td>{{i.student_id.name}}</td>          
+            <td>{{i.student_id.address}}</td>          
+            <td>{{i.student_id.username}}</td>
+            {% if i.status == "Returned" %} 
+            <td><a href="{% url 'accept' i.id %}">accept</a></td>
+            {% else %}
+            <td></td>
+            {% endif %}
+        </tr>
+            
+        {% endfor %}
+    </table>
+    {% endblock %}
+</body>
+</html>

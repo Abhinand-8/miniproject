@@ -1,0 +1,42 @@
+
+{% extends 'common/studcom.html' %}
+{% block content %}
+
+
+<style>
+    
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    
+</style>
+<body>
+    {% for i in h %}
+    <form action="">
+        <label for="">Name: </label>
+        {{i.name}} <br><br>
+        <label for="">Age: </label>
+        {{i.age}} <br><br>
+        <label for="">Gender: </label>
+        {{i.gender}} <br><br>
+        <label for="">Profile Photo: </label>
+        <img src="{{i.pfp.url}}" alt=""> <br><br>
+        <label for="">Address: </label>
+        {{i.address}} <br><br>
+        <label for="">Username: </label>
+        {{i.username}} <br><br>
+        <label for="">Password: </label>
+        {{i.password}} <br><br>
+<a href="{% url 'editprof' i.id %}">edit</a><br>
+
+<a href="{% url 'reset' %}">resetpassword</a>
+    </form>
+    
+     {% endfor %}
+     {% endblock %}
+
+     
+</body>
+</html>

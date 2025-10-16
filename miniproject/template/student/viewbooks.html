@@ -1,0 +1,45 @@
+
+{% extends 'common/studcom.html' %}
+{% block content %}
+<style>table{
+        background-color: azure;
+        display: block;
+        max-width: fit-content;
+        margin: auto;
+    }
+th{
+        background-color: brown;
+    }</style>
+
+<body>
+    <table border="5">
+        <tr >
+            <th>Name</th>
+            <th>Author</th>
+            <th>Cover Photo</th>
+            <th>No of copies</th>
+            <th>Category ID</th>
+            <th>Covertype ID</th>
+
+        </tr>
+        {% for i in n %}
+        <tr>
+            <td>{{i.name}}</td>
+            <td>{{i.author}}</td>
+            <td><img src="{{i.cover_pic.url}}" alt="">    </td>
+            <td>{{i.num_of_cpy}}</td>
+            <td>{{i.co_id}}</td>
+            <td>{{i.ca_id}}</td>
+            <td><a href="{% url 'booking' i.id %}">booking</a></td>
+        </tr>
+            
+        {% endfor %}
+    </table>
+    {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</body>
+</html>

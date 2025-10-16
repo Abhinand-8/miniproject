@@ -1,0 +1,32 @@
+
+{% extends 'common/admincom.html' %}
+{% block content %}
+
+<style>
+    th{
+        background-color: brown;
+    }
+    table{
+        background-color: azure;
+        display: block;
+        max-width:fit-content ;
+        margin: auto;
+    }
+</style>
+<body>
+  
+    <table border="2">
+        <tr >
+            <th>Covertype</th>
+        </tr>
+        {% for i in cov %}
+        <tr>
+            <td>{{i.ctype}}</td>
+            <td><a href="{% url 'editcov' i.id %}">edit</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endblock %}
+    
+</body>
+</html>

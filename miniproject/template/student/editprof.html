@@ -1,0 +1,62 @@
+
+{% extends 'common/studcom.html' %}
+{% block content %}
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    label{
+        margin-bottom: 6px;
+        
+    }
+    #login{
+        background-color: aqua;
+    }
+    #login:hover{
+        color: chartreuse;
+        background-color: crimson;
+    }
+    input{
+        background-color: aqua;
+        color: brown;
+    }
+</style>
+<body>
+    {% for i in x %}
+     <form action="{% url 'editprof' i.id %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+        <label for="">Name:</label>
+        <input type="text" name="name" value="{{i.name}}"><br><br>
+        <label for="">Age:</label>
+        <input type="text" name="age" value="{{i.age}}"><br><br>
+        <label for="">Profile Picture</label>
+        <input type="file" name="pfp" value="{{i.pfp}}"><br><br>
+        <label for="">Address:</label>
+        <textarea name="address" id="address" rows="4" cols="30"></textarea><br><br>
+        <label for="">Gender:</label>
+        <label for="">female</label>
+        <input type="radio" name="gender" value="female" id="gender">
+        <label for="">male</label>
+        <input type="radio" name="gender" id="gender" value="male"><br><br>
+        <label for="">Username:</label>
+        <input type="text" name="username" value="{{i.username}}"><br><br>
+        <label for="">Password:</label>
+        <input type="password" name="password" value="{{i.password}}"><br>
+        <input type="submit">
+        </form>
+       {% endfor %}
+       {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</body>
+</html>

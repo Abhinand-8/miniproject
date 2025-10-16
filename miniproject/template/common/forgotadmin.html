@@ -1,0 +1,31 @@
+
+{% extends 'common/cmnh.html' %}
+{% block content %}
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    
+</style>
+<body>
+    <form action="{% url 'forgotadmin' %}" method="post">
+        {% csrf_token %}
+        <label for="">Username</label>
+        <input type="text" name="username" id="">
+        <input type="submit" id="login">
+        
+    </form>
+            {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends 'common/admincom.html' %}
+{% block content %}
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    label{
+        margin-bottom: 6px;
+        
+    }
+    #login{
+        background-color: aqua;
+    }
+    #login:hover{
+        color: chartreuse;
+        background-color: crimson;
+    }
+    input{
+        background-color: aqua;
+        color: brown;
+    }
+</style>
+<body>
+    <form action="{% url 'stock' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="">Name</Title></label>
+        <input type="text" name="name" id="name"><br><br>
+        <label for="">author</label>
+        <input type="text" name="author" id="author"><br><br>
+        <label for="">Cover Picture</label>
+        <input type="file" name="cover_pic" id="cover_pic"><br><br>
+        <label for="">No of copies</label>
+        <input type="number" name="num_of_cpy" id="num_of_cpy"><br><br>
+        <br>
+        <label for="">category</label>
+        <select name="categoryname" id="categoryname">
+            <option value="">--select--</option>
+            {% for j in v %}
+            <option value="{{j.id}}">{{j.categoryname}}</option>
+            {% endfor %}
+        </select>
+        <label for="">Covertype</label>
+        <select name="ctype" id="ctype">
+            <option value="">--select--</option>
+            {% for c in x %}
+            <option value="{{c.id}}">{{c.ctype}}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <input type="submit">
+    </form>
+     {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</body>
+</html>

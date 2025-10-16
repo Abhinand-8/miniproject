@@ -1,0 +1,26 @@
+{% extends 'common/admincom.html' %}
+{% block content %}
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+</style>
+<body>
+    {% for o in b %}
+    <form action="{% url 'editcov' o.id %}" method="post">
+    {% csrf_token %}
+        <label for="">Cover</label>
+        <input type="text" name="ctype" value="{{o.ctype}}"><br><br>
+        <input type="submit" >
+
+    </form>
+    {% endfor %}
+    {% endblock %}
+</body>
+</html>

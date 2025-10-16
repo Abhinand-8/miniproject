@@ -1,0 +1,44 @@
+
+{% extends 'common/studcom.html' %}
+{% block content %}
+
+<style>
+    th{
+        background-color: brown;
+    }
+    table{
+        background-color: azure;
+        display: block;
+        max-width: fit-content;
+        margin: auto;
+    }</style>
+<body>
+    <table border="5">
+        <tr>
+            <th>Booking date</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Cover PIC</th>
+            <th>Status</th>
+            <th>Book ID</th>
+            <th>return date</th>
+
+        </tr>
+        {% for i in n %}
+        <tr>
+            <td>{{i.booking_date}}</td>
+            <td>{{i.book_id.name}}</td>
+            <td>{{i.book_id.author}}</td>
+            <td><img src="{{i.book_id.cover_pic.url}}" alt=""></td>
+            <td>{{i.status}}</td>
+            <td>{{i.book_id_id}}</td>
+            <td>{{i.return_date}}</td>
+            <td><a href="{% url 'returnbook' i.id %}">return</a></td>
+            
+        </tr>
+            
+        {% endfor %}
+    </table>
+    {% endblock %}
+</body>
+</html>

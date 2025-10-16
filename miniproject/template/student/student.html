@@ -1,0 +1,51 @@
+
+{% extends 'common/studcom.html' %}
+{% block content %}
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    label{
+        margin-bottom: 6px;
+        
+    }
+</style>
+<body>
+     <form action="{% url 'studentregister' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+        <label for="">Name:</label>
+        <input type="text" name="name" id="name"><br><br>
+        <label for="">Age:</label>
+        <input type="text" name="age" id="age"><br><br>
+        <label for="">Profile Picture</label>
+        <input type="file" name="pfp" id="pfp"><br><br>
+        <label for="">Address:</label>
+        <textarea name="address" id="address" rows="4" cols="30"></textarea><br><br>
+        <label for="">Gender:</label>
+        <label for="">female</label>
+        <input type="radio" name="gender" value="female" id="gender">
+        <label for="">male</label>
+        <input type="radio" name="gender" id="gender" value="male"><br><br>
+        <label for="">Username:</label>
+        <input type="text" name="username" id="username"><br><br>
+        <label for="">Password:</label>
+        <input type="password" name="password" id="password"><br>
+        <input type="submit"><br><br>
+        <a href="{% url 'login' %}">Login</a>
+        </form>
+        
+        {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+</body>
+</html>

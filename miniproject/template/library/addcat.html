@@ -1,0 +1,31 @@
+
+{% extends 'common/admincom.html' %}
+{% block content %}
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        background: fixed;
+    }
+    form{
+        display: block;
+        max-width: 400px;
+        margin: auto;
+    }
+    
+</style>
+<form action="{% url 'addcat' %}" method="post">
+    {% csrf_token %}
+        <label for="">Category</label>
+        <input type="text" name="categoryname" id="categoryname"><br><br>
+        <input type="submit" >
+
+    </form>
+    {% for msg in messages %}
+{% if messages %}
+<script>alert("{{msg}}")</script>
+{% endif %}
+{% endfor %}
+{% endblock %}
+
+
+    
